@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שאלון טריגרים חיצוניים ופנימיים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --light-blue: #eaf5ff;
+      --white: #ffffff;
+      --dark-blue: #1b3b6b;
+      --medium-blue: #4a7ac7;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --border: #c6dbf5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Assistant', sans-serif;
+      direction: rtl;
+      background: linear-gradient(180deg, #f2f8ff 0%, #c9defb 100%);
+      color: #10224b;
+    }
+
+    .page-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 48px;
+    }
+
+    .form-card {
+      width: min(980px, 100%);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(18, 52, 102, 0.15);
+      padding: 32px;
+    }
+
+    .form-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 2.5vw, 2.6rem);
+      color: var(--dark-blue);
+      letter-spacing: 0.01em;
+    }
+
+    .form-card p {
+      margin: 0 0 28px;
+      line-height: 1.8;
+      color: #2a426d;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 16px;
+      border-left: 6px solid var(--medium-blue);
+      padding-left: 14px;
+    }
+
+    .trigger-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .trigger-item {
+      background: #f8fbff;
+      border: 1px solid rgba(74, 122, 199, 0.24);
+      border-radius: 16px;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .trigger-item input {
+      accent-color: var(--dark-blue);
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+    }
+
+    .trigger-item label {
+      font-size: 0.97rem;
+      color: #1e3564;
+      cursor: pointer;
+    }
+
+    .trigger-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--medium-blue);
+      background: #eef4ff;
+    }
+
+    .detail-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      resize: vertical;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #10224b;
+    }
+
+    .detail-box:focus {
+      outline: 3px solid rgba(74, 122, 199, 0.35);
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .submit-button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #315fbe 0%, #1b3b6b 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(27, 59, 107, 0.22);
+    }
+
+    .note {
+      margin-top: 10px;
+      color: #334973;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      .form-card {
+        padding: 24px 20px;
+      }
+
+      .form-footer {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="form-card">
+      <h1>שאלון טריגרים חיצוניים ופנימיים</h1>
+      <p>בחר/י את הטריגרים שחווית במהלך השבוע האחרון והוסף/י תיאור קצר של האירוע במידת הצורך.</p>
+
+      <div class="section">
+        <div class="section-title">טריגרים חיצוניים</div>
+        <div class="trigger-grid">
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="ביקורת, דחייה או חוסר תגובה" />
+            <span>ביקורת, דחייה או חוסר תגובה מאנשים</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="השוואה לזולת" />
+            <span>השוואה לזולת – במיוחד ברשתות חברתיות</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="אנשים רעילים וגזלייטינג" />
+            <span>אנשים רעילים שמייצרים גזלייטינג</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="כישלון או טעות גלויה" />
+            <span>כישלון או טעות גלויה</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="חדשות שליליות או תוכן מדכא" />
+            <span>חדשות שליליות או תוכן מדכא</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="סביבה פיזית רעשית" />
+            <span>סביבה פיזית – רעש, בלגן, תאורה חלשה או חדר סגור</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="שינויים פתאומיים או חוסר ודאות" />
+            <span>שינויים פתאומיים או חוסר ודאות</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="לחץ חיצוני" />
+            <span>לחץ חיצוני – דדליינים ודרישות גבוהות</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="בדידות או ניתוק" />
+            <span>בדידות או תחושת ניתוק</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="external" value="גירויים חושיים" />
+            <span>גירויים חושיים – ריחות, צלילים או מראות מזכירים חוויות שליליות</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">פרט/י על הטריגרים החיצוניים</div>
+        <textarea class="detail-box" name="externalDescription" placeholder="כתוב/י כאן מה קרה בחוויה החיצונית, מי היה מעורב ואיפה זה קרה."></textarea>
+        <div class="note">ניתן לציין אירוע אחד או כמה אירועים שהתרחשו במסגרת הטריגרים החיצוניים.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">טריגרים פנימיים</div>
+        <div class="trigger-grid">
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="עייפות פיזית או נפשית" />
+            <span>עייפות פיזית או נפשית (חוסר שינה, תשישות, שחיקה)</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="רעב, צמא או חוסר איזון" />
+            <span>רעב, צמא או חוסר איזון פיזיולוגי</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="זיכרונות או פלאשבקים" />
+            <span>זיכרונות או "פלאשבקים" של אירועים שליליים מהעבר</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="דפוסי חשיבה שליליים" />
+            <span>דפוסי חשיבה שליליים (קטסטרופיזציה, הכללה, קריאת מחשבות)</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="פרפקציוניזם או ציפיות גבוהות" />
+            <span>פרפקציוניזם או ציפיות גבוהות מדי מעצמך</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="חרדה או דאגה לגבי העתיד" />
+            <span>חרדה או דאגה לגבי העתיד</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="תחושת ערך עצמי נמוך" />
+            <span>תחושת ערך עצמי נמוך או ביקורת עצמית חזקה</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="שעמום או חוסר משמעות" />
+            <span>שעמום או חוסר משמעות</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="שינויים הורמונליים" />
+            <span>שינויים הורמונליים (מחזור, הריון, גיל המעבר, תרופות)</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="רגשות לא מעובדים" />
+            <span>רגשות לא מעובדים (כעס, עצב, אשמה, בושה)</span>
+          </label>
+          <label class="trigger-item">
+            <input type="checkbox" name="internal" value="חוסר ודאות או אובדן שליטה" />
+            <span>חוסר ודאות או תחושת אובדן שליטה</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">הסבר על הטריגרים הפנימיים</div>
+        <textarea class="detail-box" name="internalDescription" placeholder="פרט/י מה משך, מתי הרגשת את זה, וכיצד זה השפיע עליך השבוע."></textarea>
+        <div class="note">נכון להזכיר אירועים, מחשבות או תחושות שהיו קשורות לטריגרים הפנימיים.</div>
+      </div>
+
+      <div class="form-footer">
+        <button type="button" class="submit-button">שמור</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
